@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Biodata Directory</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+
+<body>
+
+<!-- Login Screen -->
+<div id="loginScreen">
+    <div class="login-card">
+        <h2>Family Directory</h2>
+        <p>Enter your access code to continue</p>
+
+        <input
+            type="password"
+            id="accessCode"
+            placeholder="Enter 4-digit code"
+            maxlength="4"
+            inputmode="numeric"
+        >
+
+        <button id="loginBtn">Unlock Directory</button>
+
+        <p id="loginMessage"></p>
+    </div>
+</div>
+
+    <header>
+        <h1>Family Biodata Directory</h1>
+        <p>One place for all family information</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search family member by name..."
+            >
+            <button id="searchBtn">Search</button>
+        </section>
+
+        <section class="actions">
+    <button id="addBtn">+ Add New Profile</button>
+    <button id="backupBtn">Download Backup</button>
+</section>
+
+        <section id="profileForm" style="display: none;">
+
+    <h2>Add Family Member</h2>
+
+    <form id="biodataForm">
+
+        <label>Profile Photo</label>
+        <input type="file" id="photo" accept="image/*">
+
+        <label>Full Name *</label>
+        <input type="text" id="fullName" placeholder="Enter full name" required>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>Address</label>
+        <input type="text" id="address" placeholder="Enter address">
+
+        <label>Profession</label>
+        <input type="text" id="profession" placeholder="Enter profession">
+
+        <label>Education / Qualification</label>
+        <textarea id="education" placeholder="Enter education details&#10;Example:&#10;10th - XYZ School&#10;12th - ABC School&#10;B.Tech - MANIT Bhopal" rows="4"></textarea>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="Enter mobile number">
+
+        <label>Alternate Number</label>
+        <input type="tel" id="alternate" placeholder="Alternate number">
+
+
+        <button type="submit">Save Profile</button>
+        <button type="button" id="cancelBtn">Cancel</button>
+
+     </form>
+
+     </section>
+
+    <section id="profileList">
+            <!-- Saved family profiles will appear here -->
+    </section>
+    </main>
+
+    <!-- Settings Section -->
+<section id="settingsPage" style="display: none;">
+    <h2>Settings</h2>
+
+    <div class="settings-card">
+        <h3>Family Biodata Directory</h3>
+        <p>Your private family information in one place.</p>
+        <p>Version 1.0</p>
+    </div>
+
+    <div class="settings-card">
+        <h3>Data Management</h3>
+        <p>Keep your family information safe with backups.</p>
+        <button type="button" id="settingsBackupBtn">
+            Download Backup
+        </button>
+
+        <button type="button" id="restoreBtn">
+           Restore Backup
+        </button>
+
+        <input
+            type="file"
+            id="restoreFileInput"
+            accept=".json,application/json"
+            style="display: none;"
+        >
+    </div>
+
+    </div>  <!-- End Data Management card -->
+
+    <!-- Logout Card -->
+    <div class="settings-card">
+        <h3>Account</h3>
+        <p>End your current family directory session.</p>
+        <button type="button" id="logoutBtn">
+            Logout
+        </button>
+    </div>
+
+</section>
+
+</section>
+
+    <!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <button type="button" id="homeNav">
+        <span>👥</span>
+        <small>Family</small>
+    </button>
+
+    <button type="button" id="addNav">
+        <span>＋</span>
+        <small>Add Profile</small>
+    </button>
+
+    <button type="button" id="settingsNav">
+        <span>⚙</span>
+        <small>Settings</small>
+    </button>
+</nav>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
