@@ -391,7 +391,7 @@ async function loadMembers() {
             const span = document.createElement("span");
             span.textContent = value || "Not provided";
 
-            if (label === "Address" || label === "Education") {
+            if (label === "Date of Birth" || label === "Address" || label === "Profession" || label === "Education") {
                 span.style.whiteSpace = "pre-line";
             }
 
