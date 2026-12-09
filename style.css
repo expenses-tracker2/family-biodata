@@ -501,3 +501,14 @@ body {
     font-size: 14px !important;
     line-height: 1.7;
 }
+
+.education-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.education-item:last-child {
+    border-bottom: none;
+}
