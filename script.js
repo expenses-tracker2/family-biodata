@@ -381,7 +381,12 @@ async function loadMembers() {
             const row = document.createElement("div");
             row.className = "detail-row";
 
-            if (label === "Address" || label === "Education") {
+            if (
+                label === "Date of Birth" ||
+                label === "Address" ||
+                label === "Profession" ||
+                label === "Education"
+            ) {
                 row.classList.add("detail-row-wide");
             }
 
