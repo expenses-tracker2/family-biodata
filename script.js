@@ -378,22 +378,27 @@ async function loadMembers() {
             ];
 
             fields.forEach(([label, value]) => {
-                const row = document.createElement("div");
-                row.className = "detail-row";
+            const row = document.createElement("div");
+            row.className = "detail-row";
 
-                const strong = document.createElement("strong");
-                strong.textContent = label;
+            if (label === "Address" || label === "Education") {
+                row.classList.add("detail-row-wide");
+            }
 
-                const span = document.createElement("span");
-                span.textContent = value || "Not provided";
-                if (label === "Education") {
-    span.style.whiteSpace = "pre-line";
-}
+            const strong = document.createElement("strong");
+            strong.textContent = label;
 
-                row.appendChild(strong);
-                row.appendChild(span);
-                details.appendChild(row);
-            });
+            const span = document.createElement("span");
+            span.textContent = value || "Not provided";
+
+            if (label === "Address" || label === "Education") {
+                span.style.whiteSpace = "pre-line";
+            }
+
+            row.appendChild(strong);
+            row.appendChild(span);
+            details.appendChild(row);
+        });
 
             const actions = document.createElement("div");
             actions.className = "profile-actions";
