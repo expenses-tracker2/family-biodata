@@ -381,20 +381,30 @@ async function loadMembers() {
             const row = document.createElement("div");
             row.className = "detail-row";
 
-            if (
-                label === "Date of Birth" ||
-                label === "Address" ||
-                label === "Profession" ||
-                label === "Education"
-            ) {
-                row.classList.add("detail-row-wide");
-            }
+        if (
+            label === "Date of Birth" ||
+            label === "Address" ||
+            label === "Profession" ||
+            label === "Education"
+        ) {
+            row.classList.add("detail-row-wide");
+        }
 
             const strong = document.createElement("strong");
             strong.textContent = label;
 
             const span = document.createElement("span");
-            span.textContent = value || "Not provided";
+
+            if (label === "Education" && value) {
+                value.split("\n").filter(item => item.trim()).forEach(item => {
+                    const line = document.createElement("div");
+                    line.className = "education-item";
+                    line.textContent = item.trim();
+                    span.appendChild(line);
+                });
+            } else {
+                span.textContent = value || "Not provided";
+            }
 
             if (label === "Date of Birth" || label === "Address" || label === "Profession" || label === "Education") {
                 span.style.whiteSpace = "pre-line";
