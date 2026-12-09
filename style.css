@@ -474,3 +474,26 @@ body {
   padding: 12px;
   font-family: inherit;
 }
+
+/* Better layout for Address and Education */
+.detail-row-wide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.detail-row-wide strong,
+.detail-row-wide span {
+    width: 100%;
+    text-align: left;
+}
+
+.detail-row-wide span {
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
