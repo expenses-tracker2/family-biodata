@@ -140,11 +140,73 @@
 
 </section>
 
-    <!-- Bottom Navigation -->
+<!-- Birthday Page -->
+<section id="birthdayPage" class="birthday-page" hidden>
+
+    <div class="birthday-header">
+        <span class="birthday-eyebrow">FAMILY CELEBRATIONS</span>
+        <h2>Birthday Calendar 🎂</h2>
+        <p>Every birthday is a reason to celebrate.</p>
+    </div>
+
+    <!-- This Month Summary -->
+    <div class="birthday-summary">
+        <span>🎉</span>
+        <div>
+            <p>Birthdays This Month</p>
+            <h3 id="thisMonthCount">0 Birthdays</h3>
+        </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="birthday-calendar-card">
+
+        <div class="birthday-month">
+            <button type="button" id="birthdayPrevMonth">‹</button>
+            <h3 id="birthdayCalendarTitle"></h3>
+            <button type="button" id="birthdayNextMonth">›</button>
+        </div>
+
+        <div id="birthdayCalendarGrid"
+             class="birthday-calendar-grid"></div>
+
+    </div>
+
+    <!-- This Month -->
+    <div class="birthday-list-section">
+        <h3>🎂 This Month</h3>
+        <div id="thisMonthBirthdays"></div>
+    </div>
+
+    <!-- Next Month -->
+    <div class="birthday-list-section">
+        <h3>🎂 Coming Next Month</h3>
+        <div id="nextMonthBirthdays"></div>
+    </div>
+
+
+    <!-- Birthday Details Popup -->
+    <div id="birthdayPopup" class="birthday-popup" hidden>
+        <div class="birthday-popup-card">
+            <button type="button" id="closeBirthdayPopup"
+                    class="birthday-popup-close">×</button>
+
+            <div id="birthdayPopupContent"></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Bottom Navigation -->
 <nav class="bottom-nav">
     <button type="button" id="homeNav">
         <span>👥</span>
         <small>Family</small>
+    </button>
+
+    <button type="button" id="birthdayNav">
+        <span>🎂</span>
+        <small>Birthday</small>
     </button>
 
     <button type="button" id="addNav">
