@@ -497,6 +497,7 @@ body {
     overflow-wrap: anywhere;
     box-sizing: border-box;
 }
+
 .detail-row-wide span {
     font-size: 14px !important;
     line-height: 1.7;
@@ -511,4 +512,328 @@ body {
 
 .education-item:last-child {
     border-bottom: none;
+}
+
+/* Birthday Page */
+.birthday-page {
+    padding: 20px 16px 100px;
+    background: #faf8ff;
+    min-height: 100vh;
+    color: #30264a;
+}
+
+.birthday-page h2 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.birthday-subtitle {
+    color: #827895;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.birthday-month {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(80, 50, 120, 0.06);
+}
+
+.birthday-month button {
+    border: none;
+    background: #f0eaff;
+    color: #6845a5;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.birthday-month h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.birthday-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    background: white;
+    padding: 12px;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(80, 50, 120, 0.06);
+}
+
+.birthday-day {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 13px;
+    position: relative;
+}
+
+.birthday-day.has-birthday {
+    background: #eee5ff;
+    color: #6845a5;
+    font-weight: 700;
+}
+
+.birthday-day.today {
+    outline: 2px solid #9b78d1;
+}
+
+.upcoming-section {
+    margin-top: 26px;
+}
+
+.upcoming-section h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: #30264a;
+}
+
+/* Upcoming Birthday Cards */
+.upcoming-birthday {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    padding: 14px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 12px rgba(80, 50, 120, 0.06);
+}
+
+.upcoming-birthday img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.upcoming-birthday strong {
+    display: block;
+    color: #493568;
+    font-size: 15px;
+}
+
+.upcoming-birthday p {
+    margin: 5px 0 0;
+    color: #827895;
+    font-size: 13px;
+}
+
+/* Premium Birthday Page */
+.birthday-page {
+    padding: 22px 16px 110px;
+    min-height: 100vh;
+    background: #faf8ff;
+    color: #30264a;
+}
+
+.birthday-header {
+    margin-bottom: 22px;
+}
+
+.birthday-eyebrow {
+    color: #9473c5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.birthday-header h2 {
+    font-size: 25px;
+    margin: 8px 0 5px;
+    color: #382750;
+}
+
+.birthday-header p {
+    color: #91849f;
+    font-size: 13px;
+    margin: 0;
+}
+
+.birthday-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #eee5ff, #f8efff);
+    border: 1px solid #e9ddfa;
+}
+
+.birthday-summary > span {
+    font-size: 30px;
+}
+
+.birthday-summary p {
+    margin: 0 0 5px;
+    color: #806b9d;
+    font-size: 13px;
+}
+
+.birthday-summary h3 {
+    margin: 0;
+    font-size: 19px;
+    color: #583b80;
+}
+
+.birthday-calendar-card {
+    background: white;
+    padding: 16px 12px;
+    border-radius: 22px;
+    box-shadow: 0 5px 22px rgba(75, 45, 110, 0.07);
+}
+
+.birthday-month {
+    margin-bottom: 16px;
+    box-shadow: none;
+    padding: 0 4px;
+}
+
+.birthday-month button {
+    background: #f2ebff;
+    color: #7855a9;
+    font-size: 24px;
+}
+
+.birthday-month h3 {
+    color: #46315f;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.birthday-calendar-grid {
+    box-shadow: none;
+    padding: 0;
+    gap: 5px;
+}
+
+.birthday-day {
+    min-height: 42px;
+    font-size: 13px;
+    color: #61566f;
+    border-radius: 12px;
+}
+
+.birthday-day.has-birthday {
+    background: #eee4ff;
+    color: #7048a5;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.birthday-day.today {
+    outline: 2px solid #a985d8;
+}
+
+.birthday-day.has-birthday:active {
+    transform: scale(0.94);
+}
+
+.birthday-list-section {
+    margin-top: 25px;
+}
+
+.birthday-list-section h3 {
+    font-size: 17px;
+    color: #483361;
+    margin: 0 0 13px;
+}
+
+.birthday-card-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.birthday-card-info strong {
+    display: block;
+    color: #493568;
+    font-size: 14px;
+}
+
+.birthday-card-info p {
+    color: #8c809b;
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+.upcoming-birthday {
+    border: 1px solid #f0eafa;
+    box-shadow: 0 3px 12px rgba(80, 50, 120, 0.04);
+}
+
+/* Birthday popup */
+.birthday-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 22, 52, 0.48);
+    backdrop-filter: blur(5px);
+}
+
+.birthday-popup[hidden] {
+    display: none !important;
+}
+
+.birthday-popup-card {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    padding: 28px 22px;
+    text-align: center;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(30, 15, 50, 0.2);
+}
+
+.birthday-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #f3edfa;
+    color: #70518e;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.birthday-popup-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #eee4ff;
+    margin: 8px auto 14px;
+}
+
+@media (max-width: 380px) {
+    .birthday-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .birthday-day {
+        min-height: 37px;
+        font-size: 12px;
+    }
 }
