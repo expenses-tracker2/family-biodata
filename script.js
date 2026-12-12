@@ -369,7 +369,7 @@ async function loadMembers() {
             details.appendChild(fullPhoto);
         }
             const fields = [
-                ["Date of Birth", member.dob],
+                ["Date of Birth", member.dob ? member.dob.split("-").reverse().join("/") : ""],
                 ["Address", member.address],
                 ["Profession", member.profession],
                 ["Education", member.education],
@@ -675,21 +675,25 @@ logoutBtn.addEventListener("click", async function () {
 homeNav.addEventListener("click", function () {
     setActiveNav(homeNav);
 
+    birthdayPage.hidden = true;
+    birthdayPage.style.display = "none";
+
+    document.querySelector("main").style.display = "block";
+    document.getElementById("settingsPage").style.display = "none";
+
     profileForm.style.display = "none";
 
-    document.getElementById("profileList").scrollIntoView({
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// Add button
+// Add Profile button
 addNav.addEventListener("click", function () {
-    if (sessionStorage.getItem("familyRole") !== "owner") {
-        alert("Only the owner can add profiles.");
-        return;
-    }
+    if (sessionStorage.getItem("familyRole") !== "owner") return;
 
     setActiveNav(addNav);
+
+    birthdayPage.hidden = true;
+    birthdayPage.style.display = "none";
 
     document.querySelector("main").style.display = "block";
     document.getElementById("settingsPage").style.display = "none";
@@ -701,37 +705,19 @@ addNav.addEventListener("click", function () {
     profileForm.scrollIntoView({ behavior: "smooth" });
 });
 
-
-// Settings button (temporary)
+// Settings button
 settingsNav.addEventListener("click", function () {
     setActiveNav(settingsNav);
 
-    // Hide family section
-    document.querySelector("main").style.display = "none";
+    birthdayPage.hidden = true;
+    birthdayPage.style.display = "none";
 
-    // Show settings page
+    document.querySelector("main").style.display = "none";
     document.getElementById("settingsPage").style.display = "block";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// Family is active by default
-homeNav.addEventListener("click", function () {
-    setActiveNav(homeNav);
-
-    document.querySelector("main").style.display = "block";
-    document.getElementById("settingsPage").style.display = "none";
-
-    profileForm.style.display = "none";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
 
 // Settings backup button
 document.getElementById("settingsBackupBtn").addEventListener("click", function () {
@@ -946,3 +932,299 @@ alert(
 
     restoreFileInput.value = "";
 });
+
+// Birthday Calendar
+const birthdayNav = document.getElementById("birthdayNav");
+const birthdayPage = document.getElementById("birthdayPage");
+const birthdayTitle = document.getElementById("birthdayCalendarTitle");
+const birthdayGrid = document.getElementById("birthdayCalendarGrid");
+
+const thisMonthCount = document.getElementById("thisMonthCount");
+const thisMonthBirthdays = document.getElementById("thisMonthBirthdays");
+const nextMonthBirthdays = document.getElementById("nextMonthBirthdays");
+
+
+const birthdayPopup = document.getElementById("birthdayPopup");
+const birthdayPopupContent = document.getElementById("birthdayPopupContent");
+const closeBirthdayPopup = document.getElementById("closeBirthdayPopup");
+
+let birthdayMonth = new Date();
+let birthdayMembers = [];
+
+function getNextBirthday(dob) {
+    if (!dob) return null;
+
+    const parts = dob.split("-").map(Number);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let next = new Date(today.getFullYear(), parts[1] - 1, parts[2]);
+
+    if (next < today) {
+        next = new Date(today.getFullYear() + 1, parts[1] - 1, parts[2]);
+    }
+
+    return next;
+}
+
+function getBirthdayParts(dob) {
+    if (!dob) return null;
+    const parts = dob.split("-").map(Number);
+    return { year: parts[0], month: parts[1] - 1, day: parts[2] };
+}
+
+function createBirthdayCard(member, year) {
+    const parts = getBirthdayParts(member.dob);
+    if (!parts) return null;
+
+    const card = document.createElement("div");
+    card.className = "upcoming-birthday";
+
+    if (member.photo) {
+        const img = document.createElement("img");
+        img.src = member.photo;
+        img.alt = member.name;
+        card.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "birthday-card-info";
+
+    const name = document.createElement("strong");
+    name.textContent = member.name;
+
+    const date = document.createElement("p");
+    date.textContent = new Date(year, parts.month, parts.day)
+        .toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long"
+        });
+
+    const age = document.createElement("small");
+    age.textContent = "Turning " + (year - parts.year);
+
+    info.append(name, date, age);
+    card.appendChild(info);
+
+    return card;
+}
+
+function showBirthdayPopup(member) {
+    const parts = getBirthdayParts(member.dob);
+    if (!parts) return;
+
+    const today = new Date();
+    const birthdayThisYear = new Date(
+        today.getFullYear(), parts.month, parts.day
+    );
+
+    const turningAge = today.getFullYear() - parts.year +
+        (birthdayThisYear < new Date(
+            today.getFullYear(), today.getMonth(), today.getDate()
+        ) ? 1 : 0);
+
+    birthdayPopupContent.innerHTML = "";
+
+    if (member.photo) {
+        const img = document.createElement("img");
+        img.src = member.photo;
+        img.className = "birthday-popup-photo";
+        img.alt = member.name;
+        birthdayPopupContent.appendChild(img);
+    }
+
+    const name = document.createElement("h2");
+    name.textContent = member.name;
+
+    const dob = document.createElement("p");
+    dob.textContent = "Born: " + new Date(
+        parts.year, parts.month, parts.day
+    ).toLocaleDateString("en-IN", {
+        day: "numeric", month: "long", year: "numeric"
+    });
+
+    const age = document.createElement("h3");
+    age.textContent = "🎂 Turning " + turningAge;
+
+    birthdayPopupContent.append(name, dob, age);
+    birthdayPopup.hidden = false;
+}
+
+async function renderBirthdayCalendar() {
+    birthdayTitle.textContent = birthdayMonth.toLocaleDateString(
+        "en-IN", { month: "long", year: "numeric" }
+    );
+
+    birthdayGrid.innerHTML = "";
+    thisMonthBirthdays.innerHTML = "";
+    nextMonthBirthdays.innerHTML = "";
+    
+
+    try {
+        const result = await callFamilyMembers("list");
+
+        birthdayMembers = await Promise.all(
+            result.members.map(async member => ({
+                name: member.full_name,
+                dob: member.dob,
+                photo: member.photo_url
+                    ? await getFamilyPhotoUrl(member.photo_url)
+                    : null
+            }))
+        );
+
+        const year = birthdayMonth.getFullYear();
+        const month = birthdayMonth.getMonth();
+
+        const birthdaysInMonth = (y, m) =>
+            birthdayMembers.filter(member => {
+                const parts = getBirthdayParts(member.dob);
+                return parts && parts.month === m;
+            }).sort((a, b) =>
+                getBirthdayParts(a.dob).day -
+                getBirthdayParts(b.dob).day
+            );
+
+        // Calendar headings
+        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+            .forEach(day => {
+                const heading = document.createElement("div");
+                heading.className = "birthday-day";
+                heading.textContent = day;
+                heading.style.fontWeight = "700";
+                birthdayGrid.appendChild(heading);
+            });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+            birthdayGrid.appendChild(document.createElement("div"));
+        }
+
+        const today = new Date();
+
+        for (let day = 1; day <= totalDays; day++) {
+            const cell = document.createElement("div");
+            cell.className = "birthday-day";
+            cell.textContent = day;
+
+            const matches = birthdayMembers.filter(member => {
+                const parts = getBirthdayParts(member.dob);
+                return parts && parts.month === month &&
+                    parts.day === day;
+            });
+
+            if (matches.length) {
+                cell.classList.add("has-birthday");
+                cell.title = matches.map(m => m.name).join(", ");
+
+                cell.addEventListener("click", () => {
+                    if (matches.length === 1) {
+                        showBirthdayPopup(matches[0]);
+                    } else {
+                        birthdayPopupContent.innerHTML = "";
+                        matches.forEach(member => {
+                            const button = document.createElement("button");
+                            button.className = "birthday-member-choice";
+                            button.textContent = member.name;
+                            button.addEventListener("click", () =>
+                                showBirthdayPopup(member)
+                            );
+                            birthdayPopupContent.appendChild(button);
+                        });
+                        birthdayPopup.hidden = false;
+                    }
+                });
+            }
+
+            if (
+                today.getFullYear() === year &&
+                today.getMonth() === month &&
+                today.getDate() === day
+            ) {
+                cell.classList.add("today");
+            }
+
+            birthdayGrid.appendChild(cell);
+        }
+
+        // This month's birthdays
+        const currentBirthdays = birthdaysInMonth(year, month);
+        thisMonthCount.textContent =
+            currentBirthdays.length + " Birthdays";
+
+        currentBirthdays.forEach(member => {
+            const card = createBirthdayCard(member, year);
+            if (card) thisMonthBirthdays.appendChild(card);
+        });
+
+        if (!currentBirthdays.length) {
+            thisMonthBirthdays.textContent = "No birthdays this month.";
+        }
+
+        // Next month's birthdays
+        const nextDate = new Date(year, month + 1, 1);
+        const nextBirthdays = birthdaysInMonth(
+            nextDate.getFullYear(), nextDate.getMonth()
+        );
+
+        nextBirthdays.forEach(member => {
+            const card = createBirthdayCard(member, nextDate.getFullYear());
+            if (card) nextMonthBirthdays.appendChild(card);
+        });
+
+        if (!nextBirthdays.length) {
+            nextMonthBirthdays.textContent = "No birthdays next month.";
+        }
+
+        // All upcoming birthdays in the next 30 days
+        const start = new Date();
+        start.setHours(0, 0, 0, 0);
+
+ 
+
+    } catch (error) {
+        console.error("Birthday calendar error:", error);
+        
+     } 
+    }
+
+// Close birthday popup
+closeBirthdayPopup.addEventListener("click", function () {
+    birthdayPopup.hidden = true;
+});
+
+birthdayPopup.addEventListener("click", function (event) {
+    if (event.target === birthdayPopup) {
+        birthdayPopup.hidden = true;
+    }
+});
+
+// Open Birthday page
+birthdayNav.addEventListener("click", function () {
+    setActiveNav(birthdayNav);
+
+    document.querySelector("main").style.display = "none";
+    document.getElementById("settingsPage").style.display = "none";
+
+    birthdayPage.hidden = false;
+    birthdayPage.style.display = "block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    renderBirthdayCalendar();
+});
+
+// Previous month
+document.getElementById("birthdayPrevMonth")
+    .addEventListener("click", function () {
+        birthdayMonth.setMonth(birthdayMonth.getMonth() - 1);
+        renderBirthdayCalendar();
+    });
+
+// Next month
+document.getElementById("birthdayNextMonth")
+    .addEventListener("click", function () {
+        birthdayMonth.setMonth(birthdayMonth.getMonth() + 1);
+        renderBirthdayCalendar();
+    });
